@@ -1,0 +1,34 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8">
+    <title>Redirecting...</title>
+  </head>
+  <body style="font-family:sans-serif;text-align:center;margin-top:60px;">
+    <p id="status">Redirecting...</p>
+    <script>
+      var SCRIPT_URL = "https://script.google.com/macros/s/AKfycbyDitH-XeJXSP897rFeykpsP4jEKDHDXTUiEV8QQl9h7BbVR1fIIb4q9Pgg5v_SQvWnYw/exec";
+      
+      var pathParts = window.location.pathname.split('/').filter(Boolean);
+      var code = pathParts[pathParts.length - 1];
+
+      if (code && code !== "go") {
+        fetch(SCRIPT_URL + "?action=redirect&id=" + encodeURIComponent(code), {
+          method: "GET",
+          redirect: "follow"
+        })
+          .then(res => res.json())
+          .then(data => {
+            if (data.url) {
+              window.location.replace(data.url);
+            } else {
+              document.getElementById("status").innerText = "Link not found";
+            }
+          })
+          .catch(() => {
+            document.getElementById("status").innerText = "Error loading link";
+          });
+      }
+    </script>
+  </body>
+</html>
