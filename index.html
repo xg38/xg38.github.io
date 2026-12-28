@@ -569,7 +569,7 @@
     var list = document.getElementById("users-list");
     list.innerHTML = "";
     users.forEach(u => {
-      var isSystemUser = u.username === "System";
+      var isSystemUser = u.username === "System" && currentUserData.username !== "System";
       var perms = u.role === "admin" ? "Full Admin" : [
         u.canCreate ? "Create" : "",
         u.canDelete ? "Delete" : "",
@@ -603,7 +603,7 @@
   }
 
   function fillUserForm(username, password, role, canCreate, canDelete, canViewAll) {
-    if (username === "System") return;
+    if (username === "System" && currentUserData.username !== "System") return;
     document.getElementById("new-user").value = username;
     document.getElementById("new-pass").value = password;
     document.getElementById("new-role").value = role;
@@ -621,7 +621,7 @@
     var v = document.getElementById("perm-viewall").checked;
 
     if (!u || !p) { alert("Enter username and password"); return; }
-    if (u === "System") { alert("System profile cannot be modified."); return; }
+    if (u === "System" && currentUserData.username !== "System") { alert("System profile cannot be modified."); return; }
 
     var params = "action=save_user&t_user=" + encodeURIComponent(u) +
                  "&t_pass=" + encodeURIComponent(p) +
