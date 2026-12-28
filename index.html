@@ -496,7 +496,7 @@
     links.forEach(item => {
       var fullShort = BASE_SHORT_URL + item.code;
       var clickLabel = item.clicks + " " + t("clicksWord");
-      var isSystemLink = item.owner === "System";
+      var isSystemLink = item.owner === "System" && currentUserData.username !== "System";
       
       var deleteBtn = "";
       if (isSystemLink) {
