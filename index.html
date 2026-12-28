@@ -32,7 +32,6 @@
     .logo { font-size: 20px; font-weight: 700; color: #1a73e8; }
     .header-right { display: flex; align-items: center; gap: 10px; flex-wrap: wrap; }
 
-    /* Top Tabs */
     .tabs-nav {
       display: flex;
       justify-content: center;
@@ -68,7 +67,6 @@
       margin-bottom: 20px;
       border: 1px solid #eaeaea;
     }
-
     h2 { font-size: 18px; margin: 0 0 18px; color: #1a73e8; }
     label { display: block; font-size: 13px; font-weight: 600; color: #555; margin-bottom: 6px; }
 
@@ -108,7 +106,6 @@
     .full { width: 100%; }
     .hidden { display: none !important; }
 
-    /* Lists */
     .list-item {
       display: flex;
       justify-content: space-between;
@@ -138,7 +135,6 @@
     .checkbox-group { display: flex; gap: 15px; flex-wrap: wrap; margin: 5px 0 16px; font-size: 13px; }
     .checkbox-group label { display: flex; align-items: center; gap: 6px; cursor: pointer; margin: 0; font-weight: normal; }
 
-    /* QR Grid */
     .qr-layout { display: grid; grid-template-columns: 1fr 360px; gap: 20px; align-items: start; }
     .grid-2 { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; }
     .preset-row { display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px; }
@@ -152,6 +148,25 @@
 
     @media(max-width: 850px) { .qr-layout { grid-template-columns: 1fr; } .preview-panel { position: static; } }
     @media(max-width: 500px) { .grid-2 { grid-template-columns: 1fr; } }
+
+    /* Dark Theme */
+    body.dark { background: #121316; color: #e8eaed; }
+    body.dark header, body.dark .tabs-nav, body.dark .card { background: #1e1f24; border-color: #33353d; color: #e8eaed; }
+    body.dark input[type="text"], body.dark input[type="password"], body.dark textarea, body.dark select {
+      background: #2a2b32; border-color: #444752; color: #e8eaed;
+    }
+    body.dark label, body.dark .long-url, body.dark .status-text { color: #a8abb3; }
+    body.dark .tab-btn { color: #a8abb3; }
+    body.dark .tab-btn:hover { background: #2a2b32; color: #8ab4f8; }
+    body.dark .tab-btn.active { color: #8ab4f8; border-bottom-color: #8ab4f8; }
+    body.dark .logo, body.dark h2, body.dark .short-url { color: #8ab4f8; }
+    body.dark .secondary { background: #2a2b32; color: #e8eaed; border-color: #444752; }
+    body.dark .secondary:hover { background: #353740; }
+    body.dark .list-item { border-bottom-color: #33353d; }
+    body.dark .pill { background: rgba(138, 180, 248, 0.15); color: #8ab4f8; }
+    body.dark .pill-gray { background: #2a2b32; color: #a8abb3; }
+    body.dark .pill-sys { background: rgba(253, 214, 99, 0.15); color: #fdd663; border-color: rgba(253, 214, 99, 0.3); }
+    body.dark .qr-stage { border-color: #33353d; }
   </style>
 </head>
 <body>
@@ -159,12 +174,21 @@
 <!-- Login Screen -->
 <div id="login-box" class="narrow" style="margin-top: 60px; padding: 0 20px;">
   <div class="card">
-    <h2>Sign In</h2>
-    <label>Username</label>
-    <input type="text" id="login-user" placeholder="Enter username">
-    <label>Password</label>
-    <input type="password" id="login-pass" placeholder="Enter password">
-    <button class="full" onclick="login()">Sign In</button>
+    <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:15px;">
+      <h2 style="margin:0;" data-i="signin">Sign In</h2>
+      <div style="display:flex; gap:6px;">
+        <button class="btn-sm secondary" onclick="toggleTheme()" id="theme-btn-login">🌙</button>
+        <select id="language-login" style="width:75px; margin:0; padding:5px 8px;" onchange="changeLanguage(this.value)">
+          <option value="en">EN</option>
+          <option value="ru">RU</option>
+        </select>
+      </div>
+    </div>
+    <label data-i="username">Username</label>
+    <input type="text" id="login-user" placeholder="Username">
+    <label data-i="password">Password</label>
+    <input type="password" id="login-pass" placeholder="Password">
+    <button class="full" onclick="login()" data-i="signin">Sign In</button>
     <p id="login-error" style="color:#d93025; font-size:13px; margin-top:12px;"></p>
   </div>
 </div>
@@ -172,37 +196,38 @@
 <!-- Main Application -->
 <div id="app-box" class="hidden">
   <header>
-    <div class="logo">Link Shortener</div>
+    <div class="logo" data-i="appTitle">Link Shortener</div>
 
     <div class="header-right">
-      <span style="font-size:13px; color:#555;">User: <b id="current-username"></b></span>
-      <select id="language" style="width:110px; margin:0; padding:6px 8px;">
-        <option value="en">EN English</option>
-        <option value="ru">RU Русский</option>
+      <span style="font-size:13px;"><span data-i="userLabel">User</span>: <b id="current-username"></b></span>
+      <button class="btn-sm secondary" onclick="toggleTheme()" id="theme-btn">🌙 Dark</button>
+      <select id="language" style="width:95px; margin:0; padding:6px 8px;">
+        <option value="en">EN</option>
+        <option value="ru">RU</option>
       </select>
-      <button class="btn-sm secondary" onclick="refreshData()">Refresh</button>
-      <button class="btn-sm btn-del" onclick="logout()">Sign Out</button>
+      <button class="btn-sm secondary" onclick="refreshData()" data-i="refresh">Refresh</button>
+      <button class="btn-sm btn-del" onclick="logout()" data-i="signout">Sign Out</button>
     </div>
   </header>
 
   <!-- Top Navigation Tabs -->
   <nav class="tabs-nav">
-    <button id="tab-btn-create" class="tab-btn active" onclick="switchTab('create')">Create Link</button>
-    <button id="tab-btn-links" class="tab-btn" onclick="switchTab('links')">My Links</button>
-    <button id="tab-btn-qr" class="tab-btn" onclick="switchTab('qr')">QR Generator</button>
-    <button id="tab-btn-users" class="tab-btn hidden" onclick="switchTab('users')">Users</button>
+    <button id="tab-btn-create" class="tab-btn active" onclick="switchTab('create')" data-i="tabCreate">Create Link</button>
+    <button id="tab-btn-links" class="tab-btn" onclick="switchTab('links')" data-i="tabLinks">My Links</button>
+    <button id="tab-btn-qr" class="tab-btn" onclick="switchTab('qr')" data-i="tabQr">QR Generator</button>
+    <button id="tab-btn-users" class="tab-btn hidden" onclick="switchTab('users')" data-i="tabUsers">Users</button>
   </nav>
 
   <main class="container">
     <!-- TAB 1: Create Short Link -->
     <div id="tab-create" class="tab-content narrow">
       <div class="card">
-        <h2>Create Short Link</h2>
-        <label>Destination URL (with https://)</label>
+        <h2 data-i="createTitle">Create Short Link</h2>
+        <label data-i="destUrl">Destination URL (with https://)</label>
         <input type="text" id="url" placeholder="https://example.com">
-        <label>Custom short code (optional)</label>
+        <label data-i="customCode">Custom short code (optional)</label>
         <input type="text" id="code" placeholder="e.g., tg">
-        <button class="full" onclick="addLink()">Shorten Link</button>
+        <button class="full" onclick="addLink()" data-i="shortenBtn">Shorten Link</button>
         <div id="short-status" style="margin-top:15px; font-weight:bold; color:#188038; word-break:break-all;"></div>
       </div>
     </div>
@@ -210,11 +235,10 @@
     <!-- TAB 2: Saved Links List -->
     <div id="tab-links" class="tab-content narrow hidden">
       <div class="card">
-        <h2>Saved Links</h2>
+        <h2 data-i="savedLinks">Saved Links</h2>
         <div id="links-list">Loading...</div>
       </div>
     </div>
-
     <!-- TAB 3: QR Generator -->
     <div id="tab-qr" class="tab-content hidden">
       <div class="qr-layout">
@@ -312,7 +336,7 @@
               <div id="qrPreview"></div>
               <div class="caption" id="captionPreview"></div>
             </div>
-            <div class="status-text" data-i="liveinfo">Your QR code updates automatically.</div>
+            <div class="status-text" id="liveinfo" data-i="liveinfo">Your QR code updates automatically.</div>
             <button class="full" onclick="downloadPNG()" data-i="download">Download QR Code</button>
             <br><br>
             <button class="secondary full" onclick="copyContent()" data-i="copy">Copy QR Content</button>
@@ -324,36 +348,37 @@
     <!-- TAB 4: User Management (Admin Only) -->
     <div id="tab-users" class="tab-content narrow hidden">
       <div class="card">
-        <h2>User Management</h2>
-        <p style="font-size:13px; color:#666; margin-top:-10px;">Create a new user or click Edit below to update password and permissions.</p>
+        <h2 data-i="userMgmt">User Management</h2>
+        <p style="font-size:13px; color:#666; margin-top:-10px;" data-i="userMgmtDesc">Create a new user or click Edit below to update password and permissions.</p>
         <div class="grid-2">
           <div>
-            <label>Username</label>
+            <label data-i="username">Username</label>
             <input type="text" id="new-user" placeholder="e.g., brother">
           </div>
           <div>
-            <label>Password</label>
+            <label data-i="password">Password</label>
             <input type="text" id="new-pass" placeholder="Set password">
           </div>
         </div>
-        <label>Role</label>
+        <label data-i="roleLabel">Role</label>
         <select id="new-role">
-          <option value="user">Standard User (custom permissions)</option>
-          <option value="admin">Administrator (full access)</option>
+          <option value="user" data-i="roleUser">Standard User (custom permissions)</option>
+          <option value="admin" data-i="roleAdmin">Administrator (full access)</option>
         </select>
         <div class="checkbox-group">
-          <label><input type="checkbox" id="perm-create" checked> Can create links</label>
-          <label><input type="checkbox" id="perm-delete"> Can delete links</label>
-          <label><input type="checkbox" id="perm-viewall"> Can view all links</label>
+          <label><input type="checkbox" id="perm-create" checked> <span data-i="permCreate">Can create links</span></label>
+          <label><input type="checkbox" id="perm-delete"> <span data-i="permDelete">Can delete links</span></label>
+          <label><input type="checkbox" id="perm-viewall"> <span data-i="permViewAll">Can view all links</span></label>
         </div>
-        <button class="full" onclick="saveUser()">Save User</button>
+        <button class="full" onclick="saveUser()" data-i="saveUser">Save User</button>
 
-        <h3 style="margin:25px 0 10px; font-size:16px;">Existing Users</h3>
+        <h3 style="margin:25px 0 10px; font-size:16px;" data-i="existingUsers">Existing Users</h3>
         <div id="users-list"></div>
       </div>
     </div>
   </main>
 </div>
+
 <script>
   // ==========================================
   // 1. LINK SHORTENER & AUTH LOGIC
@@ -424,7 +449,7 @@
         }
       })
       .catch(() => {
-        document.getElementById("login-error").innerText = "Connection error. Check SCRIPT_URL and sheet names (Links / Users).";
+        document.getElementById("login-error").innerText = "Connection error. Check SCRIPT_URL.";
       });
   }
 
@@ -461,24 +486,23 @@
     localStorage.removeItem("shortener_pass");
     location.reload();
   }
-
   function renderLinks(links) {
     var list = document.getElementById("links-list");
     if (links.length === 0) {
-      list.innerHTML = "<p style='color:#777;'>No links available</p>";
+      list.innerHTML = "<p style='color:#777;'>" + t("noLinks") + "</p>";
       return;
     }
     list.innerHTML = "";
     links.forEach(item => {
       var fullShort = BASE_SHORT_URL + item.code;
-      var clickLabel = item.clicks === 1 ? "1 click" : item.clicks + " clicks";
+      var clickLabel = item.clicks + " " + t("clicksWord");
       var isSystemLink = item.owner === "System";
       
       var deleteBtn = "";
       if (isSystemLink) {
-        deleteBtn = `<span class="pill pill-sys">Protected</span>`;
+        deleteBtn = `<span class="pill pill-sys">${t("protectedTag")}</span>`;
       } else if (currentUserData.canDelete) {
-        deleteBtn = `<button class="btn-sm btn-del" onclick="deleteLink('${item.code}')">Delete</button>`;
+        deleteBtn = `<button class="btn-sm btn-del" onclick="deleteLink('${item.code}')">${t("deleteBtn")}</button>`;
       }
       
       var div = document.createElement("div");
@@ -493,7 +517,7 @@
           <div class="long-url">${item.url}</div>
         </div>
         <div class="actions">
-          <button class="btn-sm secondary" onclick="copyText('${fullShort}')">Copy</button>
+          <button class="btn-sm secondary" onclick="copyText('${fullShort}')">${t("copyBtn")}</button>
           <button class="btn-sm" onclick="openInQR('${fullShort}')">QR</button>
           ${deleteBtn}
         </div>
@@ -501,19 +525,20 @@
       list.appendChild(div);
     });
   }
+
   function addLink() {
     var url = document.getElementById("url").value.trim();
     var code = document.getElementById("code").value.trim();
     if (!url) { alert("Please enter a URL"); return; }
 
-    document.getElementById("short-status").innerText = "Creating...";
+    document.getElementById("short-status").innerText = "...";
     callApi("action=add&url=" + encodeURIComponent(url) + "&code=" + encodeURIComponent(code))
       .then(data => {
         if (data.success) {
           var created = BASE_SHORT_URL + data.code;
           document.getElementById("short-status").innerHTML = 
             `Ready: <a href="${created}" target="_blank" style="color:#1a73e8;">${created}</a> ` +
-            `<button class="btn-sm" style="margin-left:8px;" onclick="openInQR('${created}')">Make QR</button>`;
+            `<button class="btn-sm" style="margin-left:8px;" onclick="openInQR('${created}')">QR</button>`;
           document.getElementById("url").value = "";
           document.getElementById("code").value = "";
           refreshData();
@@ -540,7 +565,6 @@
       }
     });
   }
-
   function renderUsers(users) {
     var list = document.getElementById("users-list");
     list.innerHTML = "";
@@ -554,11 +578,11 @@
 
       var actionButtons = "";
       if (isSystemUser) {
-        actionButtons = `<span class="pill pill-sys">Protected System Account</span>`;
+        actionButtons = `<span class="pill pill-sys">${t("protectedSystem")}</span>`;
       } else {
-        var delBtn = u.username !== currentUserData.username ? `<button class="btn-sm btn-del" onclick="deleteUser('${u.username}')">Remove</button>` : "";
+        var delBtn = u.username !== currentUserData.username ? `<button class="btn-sm btn-del" onclick="deleteUser('${u.username}')">${t("removeBtn")}</button>` : "";
         actionButtons = `
-          <button class="btn-sm secondary" onclick="fillUserForm('${u.username}', '${u.password}', '${u.role}', ${u.canCreate}, ${u.canDelete}, ${u.canViewAll})">Edit</button>
+          <button class="btn-sm secondary" onclick="fillUserForm('${u.username}', '${u.password}', '${u.role}', ${u.canCreate}, ${u.canDelete}, ${u.canViewAll})">${t("editBtn")}</button>
           ${delBtn}
         `;
       }
@@ -568,7 +592,7 @@
       div.innerHTML = `
         <div>
           <b>${u.username}</b> <span class="pill pill-gray">${perms || "Read-only"}</span>
-          <div style="font-size:12px; color:#666; margin-top:4px;">Password: <code>${isSystemUser ? "••••••••" : u.password}</code></div>
+          <div style="font-size:12px; color:#666; margin-top:4px;">${t("password")}: <code>${isSystemUser ? "••••••••" : u.password}</code></div>
         </div>
         <div class="actions">
           ${actionButtons}
@@ -625,11 +649,34 @@
     navigator.clipboard.writeText(text);
     alert("Copied: " + text);
   }
+
   // ==========================================
-  // 2. QR GENERATOR LOGIC
+  // 2. THEME & FULL SITE TRANSLATIONS
   // ==========================================
+  let currentTheme = localStorage.getItem("siteTheme") || "light";
+  function applyTheme(theme) {
+    currentTheme = theme;
+    localStorage.setItem("siteTheme", theme);
+    document.body.classList.toggle("dark", theme === "dark");
+    const label = theme === "dark" ? (currentLanguage === "ru" ? "☀️ Светлая" : "☀️ Light") : (currentLanguage === "ru" ? "🌙 Тёмная" : "🌙 Dark");
+    if (document.getElementById("theme-btn")) document.getElementById("theme-btn").textContent = label;
+    if (document.getElementById("theme-btn-login")) document.getElementById("theme-btn-login").textContent = theme === "dark" ? "☀️" : "🌙";
+  }
+  function toggleTheme() { applyTheme(currentTheme === "dark" ? "light" : "dark"); }
   const translations = {
     en: {
+      appTitle: "Link Shortener", signin: "Sign In", username: "Username", password: "Password",
+      userLabel: "User", refresh: "Refresh", signout: "Sign Out",
+      tabCreate: "Create Link", tabLinks: "My Links", tabQr: "QR Generator", tabUsers: "Users",
+      createTitle: "Create Short Link", destUrl: "Destination URL (with https://)",
+      customCode: "Custom short code (optional)", shortenBtn: "Shorten Link",
+      savedLinks: "Saved Links", noLinks: "No links available", clicksWord: "clicks",
+      protectedTag: "Protected", copyBtn: "Copy", deleteBtn: "Delete",
+      userMgmt: "User Management", userMgmtDesc: "Create a new user or click Edit below to update password and permissions.",
+      roleLabel: "Role", roleUser: "Standard User (custom permissions)", roleAdmin: "Administrator (full access)",
+      permCreate: "Can create links", permDelete: "Can delete links", permViewAll: "Can view all links",
+      saveUser: "Save User", existingUsers: "Existing Users",
+      protectedSystem: "Protected System Account", editBtn: "Edit", removeBtn: "Remove",
       content: "QR Content", text: "Text or URL", caption: "Caption",
       appearance: "Colors & Appearance", primary: "Primary Color", secondary: "Secondary Color",
       background: "Background Color", gradient: "Gradient", enabled: "Enabled", disabled: "Disabled",
@@ -648,6 +695,18 @@
       exporterror: "Export failed.", resetdone: "Settings restored.", placeholder: "ENTER YOUR CAPTION"
     },
     ru: {
+      appTitle: "Сокращатель ссылок", signin: "Вход", username: "Логин", password: "Пароль",
+      userLabel: "Пользователь", refresh: "Обновить", signout: "Выйти",
+      tabCreate: "Создать ссылку", tabLinks: "Мои ссылки", tabQr: "QR-генератор", tabUsers: "Пользователи",
+      createTitle: "Создать короткую ссылку", destUrl: "Длинная ссылка (с https://)",
+      customCode: "Короткий код (необязательно)", shortenBtn: "Сократить ссылку",
+      savedLinks: "Сохранённые ссылки", noLinks: "Ссылок пока нет", clicksWord: "перех.",
+      protectedTag: "Защищено", copyBtn: "Копировать", deleteBtn: "Удалить",
+      userMgmt: "Управление пользователями", userMgmtDesc: "Создайте нового пользователя или нажмите «Изменить» ниже, чтобы поменять пароль и права.",
+      roleLabel: "Роль", roleUser: "Обычный пользователь (выбор прав)", roleAdmin: "Администратор (полный доступ)",
+      permCreate: "Может создавать ссылки", permDelete: "Может удалять ссылки", permViewAll: "Видит все ссылки",
+      saveUser: "Сохранить пользователя", existingUsers: "Существующие пользователи",
+      protectedSystem: "Защищённый системный аккаунт", editBtn: "Изменить", removeBtn: "Удалить",
       content: "Содержимое QR-кода", text: "Текст или ссылка", caption: "Подпись",
       appearance: "Цвета и оформление", primary: "Основной цвет", secondary: "Второй цвет",
       background: "Цвет фона", gradient: "Градиент", enabled: "Включён", disabled: "Выключен",
@@ -677,14 +736,17 @@
   function changeLanguage(lang) {
     currentLanguage = lang;
     localStorage.setItem("qrLanguage", lang);
+    if ($("language")) $("language").value = lang;
+    if ($("language-login")) $("language-login").value = lang;
     document.querySelectorAll("[data-i]").forEach(el => { el.textContent = t(el.dataset.i); });
     $("caption").placeholder = t("placeholder");
+    applyTheme(currentTheme);
     setStatus("ready");
+    if (currentUserData) refreshData();
   }
 
-  $("language").value = currentLanguage;
+  applyTheme(currentTheme);
   $("language").addEventListener("change", e => changeLanguage(e.target.value));
-
   function getSettings() {
     return {
       text: $("qrText").value.trim(), color1: $("color1").value, color2: $("color2").value,
@@ -905,7 +967,7 @@
     if (s.caption) {
       elements += `<text x="${width / 2}" y="${s.size + padding + 40}" text-anchor="middle" font-family="Arial" font-size="22" font-weight="bold" fill="${s.color1}">${escapeXML(s.caption)}</text>`;
     }
-    const svg = `<svg xmlns="http://w3.org" width="${width}" height="${height}" viewBox="0 0 ${width} ${height}">${defs}${elements}</svg>`;
+    const svg = `<svg xmlns="http://www.w3.org/2000/svg" width="${width}" height="${height}" viewBox="0 0 ${width} ${height}">${defs}${elements}</svg>`;
     saveFile(new Blob([svg], { type: "image/svg+xml;charset=utf-8" }), "QR_Code.svg");
     setStatus("svgexported");
   }
