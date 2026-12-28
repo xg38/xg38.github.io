@@ -3,57 +3,48 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Link & QR Studio PRO</title>
+  <title>Link Shortener</title>
   <script src="https://cdnjs.cloudflare.com/ajax/libs/qrcode-generator/1.4.4/qrcode.min.js"></script>
   <style>
     * { box-sizing: border-box; }
     body {
       margin: 0;
       min-height: 100vh;
-      font-family: "Segoe UI", -apple-system, BlinkMacSystemFont, Arial, sans-serif;
-      color: white;
-      background:
-        radial-gradient(circle at 15% 15%, #403a82, transparent 35%),
-        radial-gradient(circle at 85% 70%, #593b83, transparent 35%),
-        linear-gradient(135deg, #080b19, #15172e, #101326);
-      background-attachment: fixed;
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+      background: #f4f6f8;
+      color: #333;
     }
 
     header {
-      min-height: 76px;
+      background: #fff;
+      border-bottom: 1px solid #e0e0e0;
+      padding: 14px 5%;
       display: flex;
-      align-items: center;
       justify-content: space-between;
-      padding: 10px 5%;
+      align-items: center;
       position: sticky;
       top: 0;
       z-index: 100;
-      background: rgba(20, 22, 48, 0.75);
-      backdrop-filter: blur(30px);
-      -webkit-backdrop-filter: blur(30px);
-      border-bottom: 1px solid rgba(255, 255, 255, 0.15);
       flex-wrap: wrap;
       gap: 10px;
     }
 
-    .brand { display: flex; align-items: center; gap: 12px; }
-    .app-logo { width: 40px; height: 40px; object-fit: contain; border-radius: 10px; }
-    .logo { font-size: 20px; font-weight: 800; letter-spacing: 1.5px; }
-    .logo span { color: #9baaff; }
+    .logo { font-size: 20px; font-weight: 700; color: #1a73e8; }
     .header-right { display: flex; align-items: center; gap: 10px; flex-wrap: wrap; }
 
+    /* Top Tabs */
     .tabs-nav {
       display: flex;
       justify-content: center;
-      background: rgba(15, 17, 38, 0.6);
-      border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+      background: #fff;
+      border-bottom: 1px solid #e0e0e0;
       padding: 0 15px;
       gap: 6px;
       overflow-x: auto;
     }
     .tab-btn {
       background: transparent;
-      color: #a6aec8;
+      color: #5f6368;
       border: none;
       border-bottom: 3px solid transparent;
       border-radius: 0;
@@ -62,148 +53,130 @@
       font-weight: 600;
       cursor: pointer;
       white-space: nowrap;
-      box-shadow: none;
     }
-    .tab-btn:hover { background: rgba(139, 156, 255, 0.08); color: white; box-shadow: none; }
-    .tab-btn.active { color: #9baaff; border-bottom-color: #8b9cff; background: transparent; }
+    .tab-btn:hover { background: #f8f9fa; color: #1a73e8; }
+    .tab-btn.active { color: #1a73e8; border-bottom-color: #1a73e8; }
 
-    .container { max-width: 1200px; margin: auto; padding: 30px 20px; }
-    .narrow-container { max-width: 720px; margin: auto; }
+    .container { max-width: 1050px; margin: 25px auto; padding: 0 20px; }
+    .narrow { max-width: 680px; margin: 25px auto; }
 
-    .glass {
-      background: rgba(255, 255, 255, 0.075);
-      backdrop-filter: blur(28px) saturate(150%);
-      -webkit-backdrop-filter: blur(28px) saturate(150%);
-      border: 1px solid rgba(255, 255, 255, 0.14);
-      border-radius: 20px;
-      box-shadow: 0 15px 45px rgba(0, 0, 0, 0.22), inset 0 1px 0 rgba(255, 255, 255, 0.12);
+    .card {
+      background: #fff;
+      border-radius: 12px;
+      box-shadow: 0 2px 10px rgba(0, 0, 0, 0.06);
       padding: 24px;
       margin-bottom: 20px;
+      border: 1px solid #eaeaea;
     }
 
-    h2 { font-size: 18px; margin: 0 0 18px; }
-    label { display: block; color: #c3c9df; font-size: 13px; margin-bottom: 7px; }
+    h2 { font-size: 18px; margin: 0 0 18px; color: #1a73e8; }
+    label { display: block; font-size: 13px; font-weight: 600; color: #555; margin-bottom: 6px; }
 
     input[type="text"], input[type="password"], textarea, select {
       width: 100%;
-      padding: 12px;
-      color: white;
-      background: rgba(0, 0, 0, 0.25);
-      border: 1px solid rgba(255, 255, 255, 0.15);
-      border-radius: 10px;
-      outline: none;
-      font-family: inherit;
-      margin-bottom: 16px;
+      padding: 10px 12px;
+      border: 1px solid #ccc;
+      border-radius: 6px;
       font-size: 14px;
+      margin-bottom: 15px;
+      font-family: inherit;
+      background: #fff;
+      color: #333;
     }
-    input:focus, textarea:focus, select:focus { border-color: #8b9cff; box-shadow: 0 0 12px rgba(139, 156, 255, 0.2); }
-    select option { background: #20233e; color: white; }
+    input:focus, textarea:focus, select:focus { outline: none; border-color: #1a73e8; }
     textarea { resize: vertical; min-height: 80px; }
-    input[type=color] { height: 44px; padding: 4px; cursor: pointer; width: 100%; border-radius: 10px; border: 1px solid rgba(255,255,255,0.15); background: rgba(0,0,0,0.25); margin-bottom: 16px; }
-    input[type=range] { width: 100%; padding: 0; accent-color: #8b9cff; cursor: pointer; margin-bottom: 16px; }
-    input[type=file] { font-size: 12px; margin-bottom: 16px; }
+    input[type=color] { height: 42px; padding: 3px; cursor: pointer; width: 100%; border-radius: 6px; border: 1px solid #ccc; margin-bottom: 15px; }
+    input[type=range] { width: 100%; accent-color: #1a73e8; margin-bottom: 15px; cursor: pointer; }
+    input[type=file] { font-size: 13px; margin-bottom: 15px; }
 
     button {
-      border: 1px solid rgba(255, 255, 255, 0.12);
-      padding: 11px 18px;
-      border-radius: 10px;
+      background: #1a73e8;
       color: white;
-      background: linear-gradient(135deg, #7188ff, #9c72f5);
+      border: none;
+      padding: 10px 16px;
+      border-radius: 6px;
+      font-size: 14px;
       font-weight: 600;
       cursor: pointer;
-      transition: .2s;
-      font-size: 14px;
     }
-    button:hover { background: linear-gradient(135deg, #8498ff, #ad85ff); box-shadow: 0 6px 20px rgba(120, 130, 255, 0.3); }
-    .secondary { background: rgba(255, 255, 255, 0.1); }
-    .secondary:hover { background: rgba(255, 255, 255, 0.18); }
-    .btn-del { background: rgba(217, 48, 37, 0.8); }
-    .btn-del:hover { background: #d93025; }
-    .btn-sm { padding: 6px 12px; font-size: 12px; }
+    button:hover { background: #1557b0; }
+    .secondary { background: #f1f3f4; color: #333; border: 1px solid #dadce0; }
+    .secondary:hover { background: #e8eaed; }
+    .btn-del { background: #d93025; color: white; }
+    .btn-del:hover { background: #b3261e; }
+    .btn-sm { padding: 6px 11px; font-size: 12px; }
     .full { width: 100%; }
     .hidden { display: none !important; }
 
+    /* Lists */
     .list-item {
       display: flex;
       justify-content: space-between;
       align-items: center;
-      padding: 14px;
-      border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+      padding: 12px 0;
+      border-bottom: 1px solid #eee;
       gap: 12px;
       flex-wrap: wrap;
     }
     .list-item:last-child { border-bottom: none; }
-    .short-url { font-weight: bold; color: #9baaff; text-decoration: none; font-size: 15px; }
+    .short-url { font-weight: bold; color: #1a73e8; text-decoration: none; font-size: 15px; }
     .short-url:hover { text-decoration: underline; }
     .pill {
       display: inline-block;
-      background: rgba(139, 156, 255, 0.2);
-      color: #c4ceff;
+      background: #e8f0fe;
+      color: #1a73e8;
       font-size: 11px;
       font-weight: 600;
-      padding: 3px 9px;
+      padding: 2px 8px;
       border-radius: 12px;
       margin-left: 6px;
     }
-    .pill-sys { background: rgba(255, 193, 7, 0.2); color: #ffd54f; border: 1px solid rgba(255, 193, 7, 0.4); }
-    .long-url { font-size: 13px; color: #a6aec8; word-break: break-all; margin-top: 4px; }
+    .pill-gray { background: #f1f3f4; color: #5f6368; }
+    .pill-sys { background: #fef7e0; color: #b06000; border: 1px solid #fde293; }
+    .long-url { font-size: 13px; color: #666; word-break: break-all; margin-top: 4px; }
     .actions { display: flex; gap: 6px; flex-wrap: wrap; }
     .checkbox-group { display: flex; gap: 15px; flex-wrap: wrap; margin: 5px 0 16px; font-size: 13px; }
-    .checkbox-group label { display: flex; align-items: center; gap: 6px; cursor: pointer; margin: 0; }
+    .checkbox-group label { display: flex; align-items: center; gap: 6px; cursor: pointer; margin: 0; font-weight: normal; }
 
-    .qr-layout { display: grid; grid-template-columns: 1fr 380px; gap: 22px; align-items: start; }
-    .grid-2 { display: grid; grid-template-columns: 1fr 1fr; gap: 15px; }
-    .preset-row { display: grid; grid-template-columns: repeat(3, 1fr); gap: 9px; }
-    .preset { background: rgba(255, 255, 255, 0.08); border: 1px solid rgba(255, 255, 255, 0.14); padding: 10px; border-radius: 10px; font-size: 12px; }
+    /* QR Grid */
+    .qr-layout { display: grid; grid-template-columns: 1fr 360px; gap: 20px; align-items: start; }
+    .grid-2 { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; }
+    .preset-row { display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px; }
     .button-row { display: flex; gap: 10px; }
     .button-row button { flex: 1; }
-    .preview-panel { position: sticky; top: 95px; text-align: center; }
-    .qr-stage { display: inline-flex; flex-direction: column; align-items: center; background: white; padding: 18px; border-radius: 18px; max-width: 100%; margin: 12px auto; }
-    #qrPreview { display: flex; justify-content: center; width: 100%; }
-    #qrPreview canvas { display: block; width: min(100%, 320px); height: auto; }
-    .caption { font-weight: bold; margin-top: 12px; font-size: 15px; overflow-wrap: anywhere; }
-    .status-text { color: #a6aec8; font-size: 12px; margin: 12px 0; }
+    .preview-panel { position: sticky; top: 85px; text-align: center; }
+    .qr-stage { display: inline-flex; flex-direction: column; align-items: center; padding: 16px; border-radius: 12px; border: 1px solid #e0e0e0; max-width: 100%; margin: 10px auto; }
+    #qrPreview canvas { display: block; width: min(100%, 300px); height: auto; }
+    .caption { font-weight: bold; margin-top: 10px; font-size: 15px; overflow-wrap: anywhere; }
+    .status-text { color: #666; font-size: 12px; margin: 10px 0; }
 
-    @media(max-width: 900px) {
-      .qr-layout { grid-template-columns: 1fr; }
-      .preview-panel { position: static; }
-    }
-    @media(max-width: 550px) {
-      .grid-2 { grid-template-columns: 1fr; }
-      .logo { font-size: 17px; }
-    }
+    @media(max-width: 850px) { .qr-layout { grid-template-columns: 1fr; } .preview-panel { position: static; } }
+    @media(max-width: 500px) { .grid-2 { grid-template-columns: 1fr; } }
   </style>
 </head>
 <body>
 
 <!-- Login Screen -->
-<div id="login-box" class="container narrow-container" style="margin-top: 60px;">
-  <div class="glass">
-    <div style="display:flex; align-items:center; gap:12px; margin-bottom:20px;">
-      <img src="https://raw.githubusercontent.com/XGame38053/QR-Studio-Pro/refs/heads/main/docs/github.logo.png" class="app-logo" alt="Logo">
-      <div class="logo">LINK & <span>QR STUDIO</span></div>
-    </div>
+<div id="login-box" class="narrow" style="margin-top: 60px; padding: 0 20px;">
+  <div class="card">
     <h2>Sign In</h2>
     <label>Username</label>
     <input type="text" id="login-user" placeholder="Enter username">
     <label>Password</label>
     <input type="password" id="login-pass" placeholder="Enter password">
     <button class="full" onclick="login()">Sign In</button>
-    <p id="login-error" style="color:#ff6b6b; font-size:13px; margin-top:12px;"></p>
+    <p id="login-error" style="color:#d93025; font-size:13px; margin-top:12px;"></p>
   </div>
 </div>
 
 <!-- Main Application -->
 <div id="app-box" class="hidden">
   <header>
-    <div class="brand">
-      <img src="https://raw.githubusercontent.com/XGame38053/QR-Studio-Pro/refs/heads/main/docs/github.logo.png" class="app-logo" id="appLogo" alt="Logo">
-      <div class="logo">LINK & <span>QR STUDIO</span></div>
-    </div>
+    <div class="logo">Link Shortener</div>
 
     <div class="header-right">
-      <span style="font-size:13px; color:#c3c9df;">User: <b id="current-username" style="color:white;"></b></span>
-      <select id="language" style="width:115px; margin:0; padding:7px 10px;">
+      <span style="font-size:13px; color:#555;">User: <b id="current-username"></b></span>
+      <select id="language" style="width:110px; margin:0; padding:6px 8px;">
         <option value="en">EN English</option>
         <option value="ru">RU Русский</option>
       </select>
@@ -216,54 +189,54 @@
   <nav class="tabs-nav">
     <button id="tab-btn-create" class="tab-btn active" onclick="switchTab('create')">Create Link</button>
     <button id="tab-btn-links" class="tab-btn" onclick="switchTab('links')">My Links</button>
-    <button id="tab-btn-qr" class="tab-btn" onclick="switchTab('qr')">QR Studio</button>
+    <button id="tab-btn-qr" class="tab-btn" onclick="switchTab('qr')">QR Generator</button>
     <button id="tab-btn-users" class="tab-btn hidden" onclick="switchTab('users')">Users</button>
   </nav>
 
   <main class="container">
     <!-- TAB 1: Create Short Link -->
-    <div id="tab-create" class="tab-content narrow-container">
-      <div class="glass">
-        <h2>🔗 Create Short Link</h2>
+    <div id="tab-create" class="tab-content narrow">
+      <div class="card">
+        <h2>Create Short Link</h2>
         <label>Destination URL (with https://)</label>
         <input type="text" id="url" placeholder="https://example.com">
         <label>Custom short code (optional)</label>
         <input type="text" id="code" placeholder="e.g., tg">
         <button class="full" onclick="addLink()">Shorten Link</button>
-        <div id="short-status" style="margin-top:15px; font-weight:bold; color:#69f0ae; word-break:break-all;"></div>
+        <div id="short-status" style="margin-top:15px; font-weight:bold; color:#188038; word-break:break-all;"></div>
       </div>
     </div>
 
     <!-- TAB 2: Saved Links List -->
-    <div id="tab-links" class="tab-content narrow-container hidden">
-      <div class="glass">
-        <h2>📋 Saved Links</h2>
+    <div id="tab-links" class="tab-content narrow hidden">
+      <div class="card">
+        <h2>Saved Links</h2>
         <div id="links-list">Loading...</div>
       </div>
     </div>
 
-    <!-- TAB 3: QR Studio PRO -->
+    <!-- TAB 3: QR Generator -->
     <div id="tab-qr" class="tab-content hidden">
       <div class="qr-layout">
         <div>
-          <section class="glass">
-            <h2 data-i="content">✏️ QR Content</h2>
+          <section class="card">
+            <h2 data-i="content">QR Content</h2>
             <label data-i="text">Text or URL</label>
-            <textarea id="qrText">https://google.com</textarea>
+            <textarea id="qrText">https://example.com</textarea>
             <label data-i="caption">Caption</label>
             <input type="text" id="caption">
           </section>
 
-          <section class="glass">
-            <h2 data-i="appearance">🎨 Colors & Appearance</h2>
+          <section class="card">
+            <h2 data-i="appearance">Colors & Appearance</h2>
             <div class="grid-2">
               <div>
                 <label data-i="primary">Primary Color</label>
-                <input type="color" id="color1" value="#586fff">
+                <input type="color" id="color1" value="#1a73e8">
               </div>
               <div>
                 <label data-i="secondary">Secondary Color</label>
-                <input type="color" id="color2" value="#b66cff">
+                <input type="color" id="color2" value="#6c5ce7">
               </div>
               <div>
                 <label data-i="background">Background Color</label>
@@ -302,17 +275,17 @@
             <input type="range" id="size" min="150" max="700" value="300">
           </section>
 
-          <section class="glass">
-            <h2 data-i="presets">✨ Design Presets</h2>
+          <section class="card">
+            <h2 data-i="presets">Design Presets</h2>
             <div class="preset-row">
-              <button class="preset" onclick="setPreset('purple')">🟣 Purple</button>
-              <button class="preset" onclick="setPreset('ocean')">🌊 Ocean</button>
-              <button class="preset" onclick="setPreset('neon')">💚 Neon</button>
+              <button class="secondary" onclick="setPreset('purple')">Purple</button>
+              <button class="secondary" onclick="setPreset('ocean')">Ocean</button>
+              <button class="secondary" onclick="setPreset('neon')">Neon</button>
             </div>
           </section>
 
-          <section class="glass">
-            <h2 data-i="logoheading">🖼️ Custom Center Logo</h2>
+          <section class="card">
+            <h2 data-i="logoheading">Custom Center Logo</h2>
             <label data-i="upload">Upload Your Own Logo</label>
             <input type="file" id="logo" accept="image/png,image/jpeg,image/webp">
             <label><span data-i="logosize">Logo Size</span>: <span id="logoSizeValue">20</span>%</label>
@@ -320,27 +293,27 @@
             <button class="secondary full" onclick="removeLogo()" data-i="remove">Remove Logo</button>
           </section>
 
-          <section class="glass">
-            <h2 data-i="exportheading">📥 Export QR Code</h2>
+          <section class="card">
+            <h2 data-i="exportheading">Export QR Code</h2>
             <div class="button-row">
               <button onclick="downloadPNG()" data-i="png">Download PNG</button>
               <button class="secondary" onclick="downloadSVG()" data-i="svg">Download SVG</button>
             </div>
             <br>
-            <button class="secondary full" onclick="resetSettings()" data-i="reset">↻ Reset Settings</button>
+            <button class="secondary full" onclick="resetSettings()" data-i="reset">Reset Settings</button>
             <div class="status-text" id="status">Ready to create.</div>
           </section>
         </div>
 
         <div>
-          <section class="glass preview-panel">
-            <h2 data-i="preview">👁️ Live Preview</h2>
+          <section class="card preview-panel">
+            <h2 data-i="preview">Live Preview</h2>
             <div class="qr-stage" id="qrStage">
               <div id="qrPreview"></div>
               <div class="caption" id="captionPreview"></div>
             </div>
             <div class="status-text" data-i="liveinfo">Your QR code updates automatically.</div>
-            <button class="full" onclick="downloadPNG()" data-i="download">↓ Download QR Code</button>
+            <button class="full" onclick="downloadPNG()" data-i="download">Download QR Code</button>
             <br><br>
             <button class="secondary full" onclick="copyContent()" data-i="copy">Copy QR Content</button>
           </section>
@@ -349,10 +322,10 @@
     </div>
 
     <!-- TAB 4: User Management (Admin Only) -->
-    <div id="tab-users" class="tab-content narrow-container hidden">
-      <div class="glass">
-        <h2>👥 User Management</h2>
-        <p style="font-size:13px; color:#a6aec8; margin-top:-10px;">Create a new user or click Edit below to update password and permissions.</p>
+    <div id="tab-users" class="tab-content narrow hidden">
+      <div class="card">
+        <h2>User Management</h2>
+        <p style="font-size:13px; color:#666; margin-top:-10px;">Create a new user or click Edit below to update password and permissions.</p>
         <div class="grid-2">
           <div>
             <label>Username</label>
@@ -403,6 +376,131 @@
     document.getElementById("qrText").value = shortUrl;
     switchTab("qr");
   }
+
+  var savedUser = localStorage.getItem("shortener_user");
+  var savedPass = localStorage.getItem("shortener_pass");
+  if (savedUser && savedPass) {
+    document.getElementById("login-user").value = savedUser;
+    document.getElementById("login-pass").value = savedPass;
+    login();
+  }
+
+  function callApi(params) {
+    var u = localStorage.getItem("shortener_user") || document.getElementById("login-user").value.trim();
+    var p = localStorage.getItem("shortener_pass") || document.getElementById("login-pass").value.trim();
+    var authParams = "user=" + encodeURIComponent(u) + "&pass=" + encodeURIComponent(p);
+    return fetch(SCRIPT_URL + "?" + authParams + "&" + params, {
+      method: "GET",
+      redirect: "follow"
+    }).then(res => res.json());
+  }
+
+  function login() {
+    var u = document.getElementById("login-user").value.trim();
+    var p = document.getElementById("login-pass").value.trim();
+    if (!u || !p) {
+      document.getElementById("login-error").innerText = "Please enter username and password";
+      return;
+    }
+    document.getElementById("login-error").innerText = "Signing in...";
+
+    fetch(SCRIPT_URL + "?action=init&user=" + encodeURIComponent(u) + "&pass=" + encodeURIComponent(p), {
+      method: "GET",
+      redirect: "follow"
+    })
+      .then(res => res.json())
+      .then(data => {
+        if (data.error === "auth_failed") {
+          document.getElementById("login-error").innerText = "Invalid username or password";
+          localStorage.removeItem("shortener_user");
+          localStorage.removeItem("shortener_pass");
+        } else if (data.error) {
+          document.getElementById("login-error").innerText = "Server error: " + data.error;
+        } else {
+          localStorage.setItem("shortener_user", u);
+          localStorage.setItem("shortener_pass", p);
+          currentUserData = data.user;
+          setupUI(data);
+        }
+      })
+      .catch(() => {
+        document.getElementById("login-error").innerText = "Connection error. Check SCRIPT_URL and sheet names (Links / Users).";
+      });
+  }
+
+  function setupUI(data) {
+    document.getElementById("login-box").classList.add("hidden");
+    document.getElementById("app-box").classList.remove("hidden");
+    document.getElementById("current-username").innerText = data.user.username + " (" + data.user.role + ")";
+
+    if (!data.user.canCreate) {
+      document.getElementById("tab-btn-create").classList.add("hidden");
+      switchTab("links");
+    } else {
+      document.getElementById("tab-btn-create").classList.remove("hidden");
+    }
+
+    if (data.user.role === "admin") {
+      document.getElementById("tab-btn-users").classList.remove("hidden");
+      renderUsers(data.users || []);
+    } else {
+      document.getElementById("tab-btn-users").classList.add("hidden");
+    }
+
+    renderLinks(data.links || []);
+  }
+
+  function refreshData() {
+    callApi("action=init").then(data => {
+      if (!data.error) setupUI(data);
+    });
+  }
+
+  function logout() {
+    localStorage.removeItem("shortener_user");
+    localStorage.removeItem("shortener_pass");
+    location.reload();
+  }
+
+  function renderLinks(links) {
+    var list = document.getElementById("links-list");
+    if (links.length === 0) {
+      list.innerHTML = "<p style='color:#777;'>No links available</p>";
+      return;
+    }
+    list.innerHTML = "";
+    links.forEach(item => {
+      var fullShort = BASE_SHORT_URL + item.code;
+      var clickLabel = item.clicks === 1 ? "1 click" : item.clicks + " clicks";
+      var isSystemLink = item.owner === "System";
+      
+      var deleteBtn = "";
+      if (isSystemLink) {
+        deleteBtn = `<span class="pill pill-sys">Protected</span>`;
+      } else if (currentUserData.canDelete) {
+        deleteBtn = `<button class="btn-sm btn-del" onclick="deleteLink('${item.code}')">Delete</button>`;
+      }
+      
+      var div = document.createElement("div");
+      div.className = "list-item";
+      div.innerHTML = `
+        <div style="overflow:hidden;">
+          <div>
+            <a class="short-url" href="${fullShort}" target="_blank">${fullShort}</a>
+            <span class="pill">${clickLabel}</span>
+            <span class="pill pill-gray">by ${item.owner}</span>
+          </div>
+          <div class="long-url">${item.url}</div>
+        </div>
+        <div class="actions">
+          <button class="btn-sm secondary" onclick="copyText('${fullShort}')">Copy</button>
+          <button class="btn-sm" onclick="openInQR('${fullShort}')">QR</button>
+          ${deleteBtn}
+        </div>
+      `;
+      list.appendChild(div);
+    });
+  }
   function addLink() {
     var url = document.getElementById("url").value.trim();
     var code = document.getElementById("code").value.trim();
@@ -414,7 +512,7 @@
         if (data.success) {
           var created = BASE_SHORT_URL + data.code;
           document.getElementById("short-status").innerHTML = 
-            `Ready: <a href="${created}" target="_blank" style="color:#9baaff;">${created}</a> ` +
+            `Ready: <a href="${created}" target="_blank" style="color:#1a73e8;">${created}</a> ` +
             `<button class="btn-sm" style="margin-left:8px;" onclick="openInQR('${created}')">Make QR</button>`;
           document.getElementById("url").value = "";
           document.getElementById("code").value = "";
@@ -456,7 +554,7 @@
 
       var actionButtons = "";
       if (isSystemUser) {
-        actionButtons = `<span class="pill pill-sys">🔒 Protected System Account</span>`;
+        actionButtons = `<span class="pill pill-sys">Protected System Account</span>`;
       } else {
         var delBtn = u.username !== currentUserData.username ? `<button class="btn-sm btn-del" onclick="deleteUser('${u.username}')">Remove</button>` : "";
         actionButtons = `
@@ -469,8 +567,8 @@
       div.className = "list-item";
       div.innerHTML = `
         <div>
-          <b>${u.username}</b> <span class="pill">${perms || "Read-only"}</span>
-          <div style="font-size:12px; color:#a6aec8; margin-top:4px;">Password: <code>${isSystemUser ? "••••••••" : u.password}</code></div>
+          <b>${u.username}</b> <span class="pill pill-gray">${perms || "Read-only"}</span>
+          <div style="font-size:12px; color:#666; margin-top:4px;">Password: <code>${isSystemUser ? "••••••••" : u.password}</code></div>
         </div>
         <div class="actions">
           ${actionButtons}
@@ -528,20 +626,20 @@
     alert("Copied: " + text);
   }
   // ==========================================
-  // 2. QR STUDIO PRO 1.2 LOGIC
+  // 2. QR GENERATOR LOGIC
   // ==========================================
   const translations = {
     en: {
-      content: "✏️ QR Content", text: "Text or URL", caption: "Caption",
-      appearance: "🎨 Colors & Appearance", primary: "Primary Color", secondary: "Secondary Color",
+      content: "QR Content", text: "Text or URL", caption: "Caption",
+      appearance: "Colors & Appearance", primary: "Primary Color", secondary: "Secondary Color",
       background: "Background Color", gradient: "Gradient", enabled: "Enabled", disabled: "Disabled",
       dotstyle: "Dot Style", dotsize: "Dot Size", cornerstyle: "Corner Style",
       square: "Square", rounded: "Rounded", circle: "Circle", qrsize: "QR Code Size",
-      presets: "✨ Design Presets", logoheading: "🖼️ Custom Center Logo",
+      presets: "Design Presets", logoheading: "Custom Center Logo",
       upload: "Upload Your Own Logo", logosize: "Logo Size", remove: "Remove Logo",
-      exportheading: "📥 Export QR Code", png: "Download PNG", svg: "Download SVG",
-      reset: "↻ Reset Settings", preview: "👁️ Live Preview",
-      liveinfo: "Your QR code updates automatically.", download: "↓ Download QR Code",
+      exportheading: "Export QR Code", png: "Download PNG", svg: "Download SVG",
+      reset: "Reset Settings", preview: "Live Preview",
+      liveinfo: "Your QR code updates automatically.", download: "Download QR Code",
       copy: "Copy QR Content", ready: "Ready to create.", updated: "Design updated successfully.",
       generating: "Generating PNG...", exported: "PNG exported successfully!",
       svgexported: "SVG exported successfully!", copied: "Content copied!",
@@ -550,16 +648,16 @@
       exporterror: "Export failed.", resetdone: "Settings restored.", placeholder: "ENTER YOUR CAPTION"
     },
     ru: {
-      content: "✏️ Содержимое QR-кода", text: "Текст или ссылка", caption: "Подпись",
-      appearance: "🎨 Цвета и оформление", primary: "Основной цвет", secondary: "Второй цвет",
+      content: "Содержимое QR-кода", text: "Текст или ссылка", caption: "Подпись",
+      appearance: "Цвета и оформление", primary: "Основной цвет", secondary: "Второй цвет",
       background: "Цвет фона", gradient: "Градиент", enabled: "Включён", disabled: "Выключен",
       dotstyle: "Форма точек", dotsize: "Размер точек", cornerstyle: "Форма углов",
       square: "Квадратные", rounded: "Закруглённые", circle: "Круглые", qrsize: "Размер QR-кода",
-      presets: "✨ Готовые стили", logoheading: "🖼️ Собственный логотип в центре",
+      presets: "Готовые стили", logoheading: "Собственный логотип в центре",
       upload: "Загрузить свой логотип", logosize: "Размер логотипа", remove: "Удалить логотип",
-      exportheading: "📥 Экспорт QR-кода", png: "Скачать PNG", svg: "Скачать SVG",
-      reset: "↻ Сбросить настройки", preview: "👁️ Предпросмотр",
-      liveinfo: "QR-код обновляется автоматически.", download: "↓ Скачать QR-код",
+      exportheading: "Экспорт QR-кода", png: "Скачать PNG", svg: "Скачать SVG",
+      reset: "Сбросить настройки", preview: "Предпросмотр",
+      liveinfo: "QR-код обновляется автоматически.", download: "Скачать QR-код",
       copy: "Скопировать содержимое", ready: "Готов к созданию.", updated: "Дизайн успешно обновлён.",
       generating: "Создание PNG...", exported: "PNG успешно сохранён!",
       svgexported: "SVG успешно сохранён!", copied: "Содержимое скопировано!",
@@ -756,7 +854,7 @@
     }
     canvas.toBlob(blob => {
       if (!blob) { setStatus("exporterror"); return; }
-      saveFile(blob, "QR_Studio.png"); setStatus("exported");
+      saveFile(blob, "QR_Code.png"); setStatus("exported");
     }, "image/png");
   }
 
@@ -808,13 +906,13 @@
       elements += `<text x="${width / 2}" y="${s.size + padding + 40}" text-anchor="middle" font-family="Arial" font-size="22" font-weight="bold" fill="${s.color1}">${escapeXML(s.caption)}</text>`;
     }
     const svg = `<svg xmlns="http://w3.org" width="${width}" height="${height}" viewBox="0 0 ${width} ${height}">${defs}${elements}</svg>`;
-    saveFile(new Blob([svg], { type: "image/svg+xml;charset=utf-8" }), "QR_Studio.svg");
+    saveFile(new Blob([svg], { type: "image/svg+xml;charset=utf-8" }), "QR_Code.svg");
     setStatus("svgexported");
   }
 
   function resetSettings() {
-    $("qrText").value = "https://google.com"; $("caption").value = ""; $("color1").value = "#586fff";
-    $("color2").value = "#b66cff"; $("background").value = "#ffffff"; $("gradient").value = "yes";
+    $("qrText").value = "https://example.com"; $("caption").value = ""; $("color1").value = "#1a73e8";
+    $("color2").value = "#6c5ce7"; $("background").value = "#ffffff"; $("gradient").value = "yes";
     $("dotStyle").value = "rounded"; $("dotSize").value = 80; $("cornerStyle").value = "rounded";
     $("size").value = 300; $("logoSize").value = 20;
     removeLogo(); renderQR(); setStatus("resetdone");
